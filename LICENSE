@@ -1,0 +1,87 @@
+LICENCIA / LICENSE
+==================
+
+Este repositorio contiene dos tipos de contenido con condiciones distintas.
+This repository contains two kinds of content under different terms.
+
+
+1. CÓDIGO / CODE — Licencia MIT
+-------------------------------
+
+Aplica únicamente al código fuente (HTML, CSS, JavaScript y los dibujos SVG
+escritos dentro de index.html).
+Applies only to the source code (HTML, CSS, JavaScript and the SVG drawings
+written inside index.html).
+
+MIT License
+
+Copyright (c) 2026 Rony Fernandez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. CONTENIDO EXCLUIDO DE LA LICENCIA / CONTENT EXCLUDED FROM THE LICENSE
+-----------------------------------------------------------------------
+
+La licencia MIT NO se aplica a los siguientes archivos.
+The MIT license does NOT apply to the following files.
+
+a) Fotografías de la menor / Photographs of the child
+   - img/cayetana-1.jpg
+   - img/cayetana-2.jpg
+
+   Todos los derechos reservados. Son imágenes privadas de una menor de edad,
+   publicadas solo para mostrar esta invitación personal. Queda PROHIBIDO
+   copiarlas, descargarlas para reutilizarlas, modificarlas, redistribuirlas,
+   usarlas en otros proyectos o usarlas para entrenar modelos de inteligencia
+   artificial, sin autorización escrita de sus padres o tutores.
+
+   All rights reserved. These are private images of a minor, published only
+   to display this personal invitation. Copying, reusing, modifying,
+   redistributing, using them in other projects, or using them to train
+   artificial intelligence models is PROHIBITED without written permission
+   from the child's parents or legal guardians.
+
+   Si haces un fork o reutilizas este código, reemplaza estas fotos por las
+   tuyas. / If you fork or reuse this code, replace these photos with your own.
+
+b) Personajes, imágenes y música de terceros / Third-party characters,
+   images and music
+   - img/moana-1.png
+   - img/moana-3.png
+   - img/moana-poster.jpg
+   - audio/cancion.mp3
+
+   "Moana" y sus personajes, imágenes y música pertenecen a sus respectivos
+   titulares de derechos. Se usan aquí sin fines comerciales, en una
+   invitación de cumpleaños privada. Este repositorio no concede ningún
+   derecho sobre ellos.
+
+   "Moana" and its characters, images and music belong to their respective
+   rights holders. They are used here non-commercially in a private birthday
+   invitation. This repository grants no rights over them.
+
+c) Video de fondo / Background video
+   - video/mar.webm
+
+   "Aerial view of sand beach", de Nature video, HD - 4K, publicado en
+   Wikimedia Commons bajo la licencia Creative Commons Atribución 3.0
+   (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
+   Su reutilización debe respetar esa licencia y su atribución.
+   Reuse must follow that license and its attribution.

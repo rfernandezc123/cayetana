@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cayetana cumple 6</title>
+<meta name="description" content="Cayetana cumple 6 años · Viernes 4 de diciembre · ¡Te esperamos!">
+<!-- Invitación privada: que los buscadores no la indexen ni muestren sus imágenes -->
+<meta name="robots" content="noindex, nofollow, noimageindex, noai, noimageai">
+<!-- Fotos de la menor: todos los derechos reservados (ver LICENSE) -->
+<meta name="copyright" content="Código: MIT. Fotos de Cayetana: todos los derechos reservados, prohibido su uso.">
+<!-- Video del mar: "Aerial view of sand beach", Nature video, HD - 4K, CC BY 3.0, Wikimedia Commons -->
+
+<meta property="og:title" content="¡Cayetana cumple 6!">
+<meta property="og:description" content="Una aventura te espera · Viernes 4 de diciembre">
+<meta property="og:image" content="img/moana-poster.jpg">
+<meta name="theme-color" content="#0b6e8e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Pacifico&family=Lilita+One&family=Fredoka:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#06293b;font-family:"Fredoka",system-ui,sans-serif;color:#fff;display:grid;place-items:center;overflow:hidden}
+.frame{position:relative;width:min(100vw,440px);height:100vh;height:100dvh;max-height:940px;overflow:hidden;background:#0b6e8e}
+@media (min-width:600px){.frame{height:min(92dvh,900px);border-radius:32px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}}
+
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.veil{position:absolute;inset:0;z-index:2;transition:background 1.2s;background:linear-gradient(180deg,rgba(11,110,142,.35),rgba(11,110,142,.1) 40%,rgba(255,79,134,.4))}
+.frame[data-scene="2"] .veil{background:linear-gradient(180deg,rgba(191,239,245,.15),rgba(243,220,178,.55))}
+.frame[data-scene="3"] .veil{background:linear-gradient(180deg,rgba(11,110,142,.15),rgba(11,110,142,.35))}
+.frame[data-scene="4"] .veil{background:linear-gradient(180deg,rgba(5,30,60,.55),rgba(5,30,60,.35) 50%,rgba(5,30,60,.6))}
+.frame[data-scene="5"] .veil{background:linear-gradient(180deg,rgba(255,178,63,.25),rgba(11,110,142,.35))}
+.frame[data-scene="6"] .veil{background:radial-gradient(circle at 50% 42%,rgba(255,213,74,.45),rgba(11,60,90,.7) 70%)}
+.frame[data-scene="7"] .veil{background:linear-gradient(180deg,rgba(11,110,142,.3),rgba(11,110,142,.6))}
+.rays{position:absolute;z-index:2;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(255,240,180,.22) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%);opacity:0;transition:opacity 1s}
+.frame[data-scene="4"] .rays,.frame[data-scene="5"] .rays,.frame[data-scene="6"] .rays{opacity:1}
+.sparkles{position:absolute;inset:0;z-index:3;pointer-events:none}
+.sparkles i{position:absolute;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.decor{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .9s}
+.frame:not([data-scene="1"]) .decor{opacity:1}
+.frame[data-scene="1"] .decor{opacity:.85}
+/* pétalos que caen siempre, para que ninguna pantalla se vea vacía */
+.petals{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-30px;width:14px;height:10px;border-radius:70% 0 70% 0;opacity:.85}
+/* burbujas que suben */
+.burbujas{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.burbujas i{position:absolute;bottom:-40px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.8),rgba(255,255,255,.08) 45%,transparent 70%)}
+.decor svg{position:absolute}
+.flash{position:absolute;inset:0;z-index:30;background:#fff;opacity:0;pointer-events:none}
+.bars{position:absolute;z-index:25;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));display:flex;gap:4px;opacity:0;transition:opacity .4s}
+.frame:not([data-scene="1"]) .bars{opacity:1}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars i span{display:block;height:100%;width:0;background:#fff}
+.music{position:absolute;z-index:26;right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#ff4f86;color:#fff;font-size:20px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}
+.music.off{background:#8aa2ad}
+.scene{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 20px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.scene.on{opacity:1;visibility:visible}
+.fx{position:absolute;z-index:20;pointer-events:none;left:50%;top:50%}
+.dorado{font-family:"Chewy",cursive;background:linear-gradient(110deg,#f39a1e 0%,#ffd54a 30%,#fffbe0 45%,#ffd54a 60%,#f39a1e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #7a3b10) drop-shadow(0 5px 10px rgba(0,0,0,.45))}
+.turq{font-family:"Lilita One";color:#2fb3cb;-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:0 6px 0 #fff,0 12px 20px rgba(0,0,0,.3)}
+.moana{position:absolute;z-index:7;pointer-events:none}
+.moana img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+
+/* 1 inicio: mar, nombre, botón y Moana debajo */
+.s1{justify-content:flex-start;padding-top:max(70px,12%)}
+.s1 .pill{display:inline-block;background:#fff;color:#0b6e8e;font-weight:700;font-size:14px;padding:4px 16px;border-radius:999px;box-shadow:0 4px 0 #ffc93c}
+.s1 .big{font-family:"Pacifico",cursive;font-size:54px;line-height:1.2;margin-top:10px;text-shadow:0 4px 14px rgba(0,0,0,.35)}
+.s1 .sub{font-weight:600;font-size:18px;margin:2px 0 22px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.start{position:relative;z-index:9;font:400 21px "Lilita One";color:#173a4f;background:#ffc93c;border:0;border-radius:999px;padding:14px 32px;box-shadow:0 6px 0 #d89c12,0 12px 20px rgba(0,0,0,.25);cursor:pointer}
+.duo{position:relative;flex:1;width:100%;max-height:400px;min-height:200px;margin-top:12px}
+.duo .moana{left:0;bottom:0;width:56%;height:100%;translate:calc(var(--px,0)*-18px) calc(var(--py,0)*-10px);transition:translate .35s ease-out}
+.duo .moana img{object-position:50% 100%}
+.pola1,.pola4{position:absolute;background:#fff;padding:7px 7px 28px;border-radius:6px;box-shadow:0 14px 26px -8px rgba(0,0,0,.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pola1 img,.pola4 img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.pola1 em,.pola4 em{position:absolute;left:0;right:0;bottom:4px;font-family:"Chewy";font-style:normal;color:#ff4f86;font-size:16px;text-align:center}
+.pola1{right:4%;top:4%;width:min(41%,155px);transform:rotate(6deg);transform-origin:50% -10px;translate:calc(var(--px,0)*20px) calc(var(--py,0)*12px);transition:translate .35s ease-out}
+.pola1 .pin{position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb3c9,#e0144f);box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:2}
+.pola4{right:-58px;bottom:-34px;width:108px;transform:rotate(8deg);z-index:3}
+.pola4 img{aspect-ratio:1}
+/* flores que respiran y bichitos con carita */
+.decor .flor{animation:respira var(--d,4s) ease-in-out infinite alternate}
+.bicho{overflow:visible}
+.rastro{position:absolute;z-index:22;left:0;top:0;width:12px;height:12px;pointer-events:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.start:focus-visible,.again:focus-visible,.btn:focus-visible,.music:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* 2 sobre */
+.sobre{position:relative;width:260px;height:186px;perspective:800px;margin-top:30px}
+.sobre .cuerpo{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#fffaf0,#f1e2c6);box-shadow:0 22px 34px -12px rgba(0,0,0,.5);z-index:2}
+.sobre .cuerpo::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(33deg,transparent 49.4%,rgba(120,80,30,.12) 50%,transparent 50.6%),linear-gradient(-33deg,transparent 49.4%,rgba(120,80,30,.12) 50%,transparent 50.6%)}
+.sobre .tarjeta{position:absolute;left:16px;right:16px;top:12px;height:160px;border-radius:10px;background:#fff;z-index:1;display:grid;place-items:center;align-content:start;padding-top:16px;transition:transform 1.1s cubic-bezier(.2,.9,.3,1.2) .6s,z-index 0s 1.2s}
+.sobre .tarjeta b{font-family:"Chewy";font-weight:400;font-size:24px;color:#ff7a59}
+.sobre .tarjeta small{color:#0b6e8e;font-weight:600}
+.sobre .solapa{position:absolute;left:0;right:0;top:0;height:116px;background:linear-gradient(180deg,#f8eedb,#ecdcbc);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease-in-out;z-index:4}
+.sobre .cuerda{position:absolute;left:0;right:0;top:88px;height:7px;z-index:5;background:repeating-linear-gradient(90deg,#a8722f 0 6px,#d6a66a 6px 12px);transition:opacity .4s}
+.sobre .cuerda.v{left:50%;right:auto;top:0;bottom:0;width:7px;height:auto;margin-left:-3.5px;background:repeating-linear-gradient(180deg,#a8722f 0 6px,#d6a66a 6px 12px)}
+.sobre .sello{position:absolute;left:50%;top:91px;width:70px;height:70px;margin:-35px 0 0 -35px;z-index:6;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf6,#eadfc8 70%,#cdbb96);box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.15);display:grid;place-items:center;transition:transform .5s,opacity .5s}
+.sobre .sello svg{width:42px;height:42px}
+.sobre.abierto .sello{transform:scale(1.6);opacity:0}
+.sobre.abierto .cuerda{opacity:0}
+.sobre.abierto .solapa{transform:rotateX(180deg);z-index:0}
+.sobre.abierto .tarjeta{transform:translateY(-96px) scale(1.04);z-index:3}
+/* 3 nombre */
+.s3{justify-content:flex-start;padding-top:22%}
+.s3 .letras{font-size:62px;line-height:1;white-space:nowrap}
+.s3 .letras span{display:inline-block}
+.s3 .sub{font-family:"Chewy";font-size:28px;margin-top:14px;text-shadow:0 3px 8px rgba(0,0,0,.45)}
+.s3 .moana{left:50%;bottom:4%;width:210px;height:330px;margin-left:-105px}
+/* 4 frase + póster de Moana enmarcado (a su tamaño, sin estirar) */
+.s4{justify-content:flex-start;padding-top:max(52px,10%)}
+.frase{font-size:32px;line-height:1.2}
+.cuadro{margin-top:18px;width:min(210px,52vw);aspect-ratio:415/739;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 4px #ffc93c,0 20px 34px -12px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.cuadro img{display:block;width:100%;height:100%;object-fit:cover}
+/* mariposas con alas 3D */
+.mari{position:absolute;z-index:21;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.8);pointer-events:none;perspective:300px}
+.mari .cuerpo3d{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(38deg)}
+.mari .al{position:absolute;top:0;width:50%;height:100%}
+.mari .al svg{width:100%;height:100%;display:block}
+.mari .izq{left:0;transform-origin:100% 50%}
+.mari .der{right:0;transform-origin:0 50%}
+.mari .der svg{transform:scaleX(-1)}
+.mari .tor{position:absolute;left:50%;top:18%;width:6%;height:64%;margin-left:-3%;border-radius:50%;background:linear-gradient(90deg,#1b1208,#4a3520,#1b1208)}
+.mari .ant{position:absolute;left:50%;top:-6%;width:30%;height:26%;margin-left:-15%}
+.frase{font-family:"Chewy",cursive}
+/* el dorado va en cada palabra: si va en el contenedor, las palabras animadas no se pintan */
+.frase span{display:inline-block;margin:0 .14em;background:linear-gradient(110deg,#f39a1e 0%,#ffd54a 30%,#fffbe0 45%,#ffd54a 60%,#f39a1e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #7a3b10) drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.cuadro-wrap{position:relative;margin-top:18px}
+.cuadro-wrap .esq{position:absolute;z-index:2;width:56px;height:56px}
+.cuadro-wrap .cuadro{margin-top:0}
+/* 5 foto */
+.corona{position:relative;width:270px;height:270px}
+.corona .photo{position:absolute;inset:30px;border-radius:50%;overflow:hidden;background:#ffb23f;border:6px solid #fff;box-shadow:0 0 0 4px rgba(255,213,74,.7),0 18px 30px -10px rgba(0,0,0,.5)}
+.corona .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.corona .anillo svg{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px}
+.s5 .nombre{font-size:58px;line-height:1.1;margin-top:10px}
+/* 6 seis */
+.s6{justify-content:flex-start;padding-top:16%}
+.s6 .cumple{font-family:"Chewy";font-size:32px;text-shadow:0 3px 10px rgba(0,0,0,.4)}
+.s6 .num{font-family:"Chewy";font-size:190px;line-height:.9}
+.s6 .anos{font-family:"Lilita One";font-size:34px;letter-spacing:2px;text-shadow:0 3px 10px rgba(0,0,0,.4)}
+.s6 .moana{left:50%;bottom:3%;width:240px;height:290px;margin-left:-120px}
+/* 7 datos */
+.s7{justify-content:flex-end;padding-bottom:max(76px,calc(env(safe-area-inset-bottom) + 70px))}
+.arriba{position:relative;width:100%;height:190px;flex:none}
+.arriba .moana{position:absolute;right:6px;bottom:-16px;width:150px;height:210px;z-index:8}
+.pola{position:absolute;left:18px;bottom:-4px;width:132px;background:#fff;padding:7px 7px 30px;border-radius:6px;box-shadow:0 12px 24px -8px rgba(0,0,0,.5);transform:rotate(-7deg);z-index:8}
+.pola img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.pola em{position:absolute;left:0;right:0;bottom:5px;font-family:"Chewy";font-style:normal;color:#ff4f86;font-size:16px}
+.final{position:relative;background:rgba(255,253,246,.96);color:#173a4f;border-radius:30px;padding:22px 18px 18px;width:100%;box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
+.final .nm{font-family:"Lilita One";font-size:38px;color:#2fb3cb;line-height:1}
+.final .row{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:17px;margin-top:8px}
+.final .row i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffe9c2;font-size:15px}
+.final .esp{font-family:"Chewy";font-size:32px;color:#ff4f86;margin:8px 0}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.count div{border-radius:16px;padding:8px 0;background:#e6f8fa}
+.count b{display:block;font-family:"Lilita One";font-weight:400;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;color:#0b6e8e}
+.count span{font-size:11px;font-weight:600}
+.final .btn{display:block;width:100%;margin-top:14px;background:#ff7a59;color:#fff;border:0;border-radius:16px;padding:12px;font-family:"Lilita One";font-size:19px;box-shadow:0 5px 0 #c8553a;cursor:pointer}
+.again{margin-top:12px;background:rgba(0,0,0,.15);border:2px solid #fff;color:#fff;border-radius:999px;padding:6px 18px;font-family:inherit;font-weight:600;cursor:pointer}
+@media (max-height:700px){.s1 .big{font-size:44px}.frase{font-size:27px}.cuadro{width:min(170px,44vw)}.arriba{height:150px}.arriba .moana{width:120px;height:170px}.pola{width:104px}.s3 .moana{height:270px}.s6 .num{font-size:150px}.s6 .moana{height:230px}}
+
+@media (prefers-reduced-motion:no-preference){
+  .music.on{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+  .bgvid{animation:kenburns 18s ease-in-out infinite alternate}@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.08) translate(-1%,1%)}}
+  .duo .moana img{animation:float 3.2s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-10px) rotate(-2deg)}}
+  .s1.on .pola1{animation:colgar 1.3s 1.3s cubic-bezier(.2,1.3,.4,1) both,columpio 2.6s 2.6s ease-in-out infinite alternate}
+  @keyframes colgar{from{transform:translateY(-140%) rotate(-35deg);opacity:0}to{transform:rotate(6deg)}}
+  @keyframes columpio{from{transform:rotate(6deg)}to{transform:rotate(-5deg)}}
+  .s4.on .pola4{animation:colgar4 1s 2.8s cubic-bezier(.2,1.4,.4,1) both,columpio4 3s 3.8s ease-in-out infinite alternate}
+  @keyframes colgar4{from{transform:scale(0) rotate(-60deg)}to{transform:rotate(8deg)}}
+  @keyframes columpio4{from{transform:rotate(8deg)}to{transform:rotate(1deg) translateY(-5px)}}
+  @keyframes respira{from{rotate:-10deg;scale:.93}to{rotate:10deg;scale:1.07}}
+  .bicho{animation:brinca var(--d,4s) ease-in-out infinite}
+  @keyframes brinca{0%,68%,100%{translate:0 0}76%{translate:0 -16px}84%{translate:0 0}90%{translate:0 -6px}95%{translate:0 0}}
+  .s1.on .big{animation:aparece 1.6s ease-out both}
+  .s1.on .sub,.s1.on .pill{animation:sube .8s .6s ease-out both}
+  .s1.on .duo .moana{animation:entraAbajo 1.1s .9s cubic-bezier(.2,1.2,.4,1) both}
+  .s4.on .cuadro{animation:cuadro 1.1s 1.2s cubic-bezier(.2,1.3,.4,1) both,mecer 3s 2.3s ease-in-out infinite alternate}@keyframes cuadro{from{transform:scale(.3) rotate(-20deg);opacity:0}}@keyframes mecer{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-6px)}}
+  .s4.on .esq{animation:pop .6s 2s cubic-bezier(.3,1.8,.5,1) both}
+  .petals i{animation:caer linear infinite}@keyframes caer{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+  .burbujas i{animation:burbuja linear infinite}@keyframes burbuja{to{transform:translate(var(--dx),-115vh)}}
+  .rays{animation:rotar 30s linear infinite}@keyframes rotar{to{transform:rotate(360deg)}}
+  .sparkles i{animation:brilla 2.4s ease-in-out infinite alternate}@keyframes brilla{from{opacity:0;transform:scale(.3) rotate(0)}to{opacity:1;transform:scale(1) rotate(45deg)}}
+  .decor .mece{animation:mece 4s ease-in-out infinite alternate}@keyframes mece{to{rotate:6deg;translate:0 4px}}
+  .dorado{animation:brillo 3s linear infinite}@keyframes brillo{from{background-position:200% 0}to{background-position:-50% 0}}
+  @keyframes aparece{from{opacity:0;filter:blur(12px);letter-spacing:.3em}}
+  .start{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.07)}}
+  .s2.on .sobre{animation:cae 1.1s cubic-bezier(.3,1.4,.5,1) both}@keyframes cae{from{transform:translateY(-520px) rotate(-14deg)}}
+  .s3.on .letras span{animation:salta .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes salta{from{transform:translateY(-260px) scale(.4);opacity:0}}
+  .s3.on .sub{animation:sube .8s 1.3s ease-out both}@keyframes sube{from{transform:translateY(30px);opacity:0}}
+  .s3.on .moana{animation:entraAbajo 1.1s .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes entraAbajo{from{transform:translateY(110%)}}
+  .s4.on .frase span{animation:palabra .7s ease-out both}@keyframes palabra{from{transform:translateY(24px) scale(.7);opacity:0;filter:blur(6px)}}
+  .s5.on .photo{animation:zoom 1.2s cubic-bezier(.2,1.3,.4,1) both}@keyframes zoom{from{transform:scale(0) rotate(-40deg)}}
+  .s5.on .anillo svg{animation:pop .5s cubic-bezier(.3,1.8,.5,1) both}@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+  .s5.on .nombre{animation:sube .9s 1.6s ease-out both,brillo 3s linear infinite}
+  .s6.on .cumple{animation:sube .6s ease-out both}
+  .s6.on .num{animation:gira6 1.2s .3s cubic-bezier(.2,1.4,.4,1) both,brillo 3s linear infinite}@keyframes gira6{from{transform:scale(0) rotate(-540deg)}}
+  .s6.on .anos{animation:sube .6s 1.3s ease-out both}
+  .s6.on .moana{animation:entraAbajo 1s .9s cubic-bezier(.2,1.2,.4,1) both}
+  .s7.on .final{animation:sube .8s ease-out both}
+  .s7.on .final > *{animation:sube .6s ease-out both}
+  .s7.on .final > :nth-child(2){animation-delay:.3s}.s7.on .final > :nth-child(3){animation-delay:.5s}.s7.on .final > :nth-child(4){animation-delay:.7s}.s7.on .final > :nth-child(5){animation-delay:.9s}.s7.on .final > :nth-child(6){animation-delay:1.1s}
+  .s7.on .arriba .moana{animation:asoma 1s .9s cubic-bezier(.2,1.4,.4,1) both}@keyframes asoma{from{transform:translateY(60px) scale(.6);opacity:0}}
+  .s7.on .pola{animation:polaroid 1s .5s cubic-bezier(.2,1.4,.4,1) both}@keyframes polaroid{from{transform:translateY(-80px) rotate(-30deg);opacity:0}}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- flores realistas: pétalos ondulados con degradado, venas y estambre -->
+    <path id="petaloH" d="M0 0 C-16 -6 -27 -24 -23 -36 C-20 -45 -11 -46 -6 -41 C-2 -46 5 -47 10 -43 C18 -40 25 -28 19 -16 C14 -8 6 -3 0 0Z"/>
+    <path id="venasH" d="M0 -3 L0 -38 M0 -10 L-10 -33 M0 -10 L10 -33 M0 -20 L-16 -34 M0 -20 L15 -33"/>
+    <path id="petaloP" d="M0 0 C-7 -12 -3 -33 12 -39 C23 -43 31 -34 25 -24 C19 -14 8 -6 0 0Z"/>
+    <radialGradient id="gHibR" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="46"><stop offset="0" stop-color="#8a002e"/><stop offset=".28" stop-color="#d8124c"/><stop offset=".68" stop-color="#ff4f86"/><stop offset="1" stop-color="#ffb0ca"/></radialGradient>
+    <radialGradient id="gHibA" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="46"><stop offset="0" stop-color="#b3330a"/><stop offset=".28" stop-color="#f26b12"/><stop offset=".68" stop-color="#ffb000"/><stop offset="1" stop-color="#ffe98a"/></radialGradient>
+    <radialGradient id="gPlu" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="40"><stop offset="0" stop-color="#ff9800"/><stop offset=".3" stop-color="#ffd54a"/><stop offset=".55" stop-color="#fff5d1"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+    <linearGradient id="gConcha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1e6"/><stop offset=".6" stop-color="#ffc9ad"/><stop offset="1" stop-color="#f49a7a"/></linearGradient>
+    <radialGradient id="gEstrella" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#ffd59a"/><stop offset=".7" stop-color="#ff9a5a"/><stop offset="1" stop-color="#f0743a"/></radialGradient>
+    <symbol id="hibisco" viewBox="0 0 100 100"><g transform="translate(50 50)">
+      <g fill="url(#gHibR)" stroke="#b80d44" stroke-width=".8"><use href="#petaloH"/><use href="#petaloH" transform="rotate(72)"/><use href="#petaloH" transform="rotate(144)"/><use href="#petaloH" transform="rotate(216)"/><use href="#petaloH" transform="rotate(288)"/></g>
+      <g stroke="#fff" stroke-opacity=".35" stroke-width="1.1" fill="none" stroke-linecap="round"><use href="#venasH"/><use href="#venasH" transform="rotate(72)"/><use href="#venasH" transform="rotate(144)"/><use href="#venasH" transform="rotate(216)"/><use href="#venasH" transform="rotate(288)"/></g>
+      <circle r="7" fill="#6d0024"/>
+      <path d="M0 0 Q5 -12 13 -27" stroke="#ffe27a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <g fill="#ffb300"><circle cx="13" cy="-28" r="2.5"/><circle cx="10" cy="-25" r="2"/><circle cx="16" cy="-25" r="2"/><circle cx="14" cy="-31.5" r="1.8"/><circle cx="10" cy="-30" r="1.6"/></g>
+      <g fill="#d8124c"><circle cx="17" cy="-30" r="1.6"/><circle cx="12" cy="-34" r="1.6"/><circle cx="19" cy="-34" r="1.6"/></g>
+    </g></symbol>
+    <symbol id="hibisco-am" viewBox="0 0 100 100"><g transform="translate(50 50) rotate(20)">
+      <g fill="url(#gHibA)" stroke="#d2560c" stroke-width=".8"><use href="#petaloH"/><use href="#petaloH" transform="rotate(72)"/><use href="#petaloH" transform="rotate(144)"/><use href="#petaloH" transform="rotate(216)"/><use href="#petaloH" transform="rotate(288)"/></g>
+      <g stroke="#fff" stroke-opacity=".4" stroke-width="1.1" fill="none" stroke-linecap="round"><use href="#venasH"/><use href="#venasH" transform="rotate(72)"/><use href="#venasH" transform="rotate(144)"/><use href="#venasH" transform="rotate(216)"/><use href="#venasH" transform="rotate(288)"/></g>
+      <circle r="7" fill="#8a2a06"/>
+      <path d="M0 0 Q5 -12 13 -27" stroke="#fff3c4" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <g fill="#d8124c"><circle cx="13" cy="-28" r="2.4"/><circle cx="10" cy="-25" r="1.9"/><circle cx="16" cy="-25" r="1.9"/><circle cx="14" cy="-31.5" r="1.7"/></g>
+    </g></symbol>
+    <symbol id="plumeria" viewBox="0 0 100 100"><g transform="translate(50 50)">
+      <g fill="url(#gPlu)" stroke="#ecd29a" stroke-width=".9"><use href="#petaloP"/><use href="#petaloP" transform="rotate(72)"/><use href="#petaloP" transform="rotate(144)"/><use href="#petaloP" transform="rotate(216)"/><use href="#petaloP" transform="rotate(288)"/></g>
+      <g stroke="#f5c542" stroke-opacity=".5" stroke-width="1" fill="none"><path d="M0 0 Q6 -16 14 -30"/><path d="M0 0 Q6 -16 14 -30" transform="rotate(72)"/><path d="M0 0 Q6 -16 14 -30" transform="rotate(144)"/><path d="M0 0 Q6 -16 14 -30" transform="rotate(216)"/><path d="M0 0 Q6 -16 14 -30" transform="rotate(288)"/></g>
+      <circle r="3.5" fill="#ff8f00"/>
+    </g></symbol>
+    <symbol id="concha2" viewBox="0 0 100 90">
+      <path d="M50 86 L8 38 Q50 -12 92 38Z" fill="#fde6d2"/>
+      <g stroke="#f0b48f" stroke-width="4" stroke-linecap="round"><path d="M50 84 L50 14M50 84 L30 22M50 84 L70 22M50 84 L16 34M50 84 L84 34"/></g>
+      <rect x="40" y="80" width="20" height="8" rx="3" fill="#f0b48f"/></symbol>
+    <symbol id="hoja" viewBox="0 0 200 60">
+      <path d="M0 30 Q60 -6 200 26 Q60 66 0 30Z" fill="#2f9e4f"/>
+      <path d="M0 30 Q100 26 200 26" stroke="#bde8b0" stroke-width="2.5" fill="none"/>
+      <g stroke="#257f3f" stroke-width="2"><path d="M40 29 L60 12M80 28 L100 8M120 27 L140 9M60 30 L80 48M100 28 L120 46M140 27 L160 42"/></g></symbol>
+    <!-- alas de mariposa (lado izquierdo; el derecho es espejo) -->
+    <radialGradient id="gMorpho" cx="100%" cy="50%" r="95%"><stop offset="0" stop-color="#bff4ff"/><stop offset=".35" stop-color="#3fc4ff"/><stop offset=".7" stop-color="#1764d8"/><stop offset="1" stop-color="#0a2a6b"/></radialGradient>
+    <radialGradient id="gMonarca" cx="100%" cy="50%" r="95%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff9a1f"/><stop offset="1" stop-color="#e2650a"/></radialGradient>
+    <radialGradient id="gRosa" cx="100%" cy="50%" r="95%"><stop offset="0" stop-color="#fff0f6"/><stop offset=".45" stop-color="#ff8fc0"/><stop offset="1" stop-color="#d6246e"/></radialGradient>
+    <symbol id="ala-morpho" viewBox="0 0 50 80">
+      <path d="M50 34 C42 8 16 -2 4 8 C-3 16 4 34 20 38 C30 40 42 39 50 40Z" fill="url(#gMorpho)" stroke="#06183d" stroke-width="2.5"/>
+      <path d="M50 42 C34 42 10 48 8 62 C7 74 24 78 36 68 C44 61 48 52 50 46Z" fill="url(#gMorpho)" stroke="#06183d" stroke-width="2.5"/>
+      <g fill="#fff" opacity=".9"><circle cx="9" cy="12" r="1.8"/><circle cx="6" cy="19" r="1.5"/><circle cx="8" cy="27" r="1.3"/><circle cx="13" cy="66" r="1.5"/><circle cx="20" cy="72" r="1.3"/></g>
+      <g stroke="#0a2a6b" stroke-width=".8" fill="none" opacity=".6"><path d="M50 37 L14 14M50 38 L10 28M50 44 L16 62M50 45 L28 70"/></g>
+    </symbol>
+    <symbol id="ala-monarca" viewBox="0 0 50 80">
+      <path d="M50 34 C42 8 16 -2 4 8 C-3 16 4 34 20 38 C30 40 42 39 50 40Z" fill="url(#gMonarca)" stroke="#1a0d05" stroke-width="3.5"/>
+      <path d="M50 42 C34 42 10 48 8 62 C7 74 24 78 36 68 C44 61 48 52 50 46Z" fill="url(#gMonarca)" stroke="#1a0d05" stroke-width="3.5"/>
+      <g stroke="#1a0d05" stroke-width="1.6" fill="none"><path d="M50 36 L12 12M50 37 L8 24M44 38 L18 36M50 44 L14 60M50 45 L24 70M48 48 L34 68"/></g>
+      <g fill="#fff"><circle cx="6" cy="10" r="1.6"/><circle cx="4" cy="17" r="1.4"/><circle cx="6" cy="25" r="1.3"/><circle cx="12" cy="5" r="1.3"/><circle cx="11" cy="68" r="1.4"/><circle cx="18" cy="74" r="1.3"/><circle cx="27" cy="74" r="1.2"/></g>
+    </symbol>
+    <symbol id="ala-rosa" viewBox="0 0 50 80">
+      <path d="M50 34 C42 8 16 -2 4 8 C-3 16 4 34 20 38 C30 40 42 39 50 40Z" fill="url(#gRosa)" stroke="#8a1446" stroke-width="2"/>
+      <path d="M50 42 C34 42 10 48 8 62 C7 74 24 78 36 68 C44 61 48 52 50 46Z" fill="url(#gRosa)" stroke="#8a1446" stroke-width="2"/>
+      <circle cx="18" cy="20" r="5" fill="#fff" opacity=".55"/><circle cx="18" cy="20" r="2.4" fill="#8a1446"/>
+      <circle cx="22" cy="62" r="3.5" fill="#ffc93c" opacity=".85"/>
+    </symbol>
+    <symbol id="estrellita" viewBox="0 0 100 100">
+      <path d="M50 6 L62 36 L94 38 L69 58 L78 90 L50 72 L22 90 L31 58 L6 38 L38 36Z" fill="#ffb07a" stroke="#f08a52" stroke-width="5" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<audio id="song" src="audio/cancion.mp3" loop preload="auto"></audio>
+
+<main class="frame" data-scene="1">
+  <video class="bgvid" src="video/mar.webm" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="veil"></div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="burbujas" aria-hidden="true"></div>
+  <div class="petals" aria-hidden="true"></div>
+  <div class="decor" aria-hidden="true">
+    <svg class="mece" viewBox="0 0 200 60" style="width:220px;height:66px;left:-50px;top:30px;transform:rotate(28deg)"><use href="#hoja"/></svg>
+    <svg class="mece" viewBox="0 0 200 60" style="width:210px;height:62px;right:-70px;top:60px;transform:scaleX(-1) rotate(22deg)"><use href="#hoja"/></svg>
+    <svg class="mece" viewBox="0 0 200 60" style="width:190px;height:56px;left:-60px;bottom:110px;transform:rotate(-22deg)"><use href="#hoja"/></svg>
+    <svg class="mece" viewBox="0 0 200 60" style="width:190px;height:56px;right:-70px;bottom:80px;transform:scaleX(-1) rotate(-16deg)"><use href="#hoja"/></svg>
+    <svg viewBox="0 0 100 100" style="width:92px;height:92px;right:-18px;top:118px"><use href="#hibisco"/></svg>
+    <svg viewBox="0 0 100 100" style="width:58px;height:58px;right:52px;top:100px"><use href="#plumeria"/></svg>
+    <svg viewBox="0 0 100 100" style="width:48px;height:48px;left:84px;top:30px"><use href="#hibisco"/></svg>
+    <svg viewBox="0 0 100 100" style="width:42px;height:42px;left:124px;top:24px"><use href="#hibisco-am"/></svg>
+    <svg viewBox="0 0 100 100" style="width:100px;height:100px;left:-30px;bottom:24px"><use href="#hibisco"/></svg>
+    <svg viewBox="0 0 100 100" style="width:62px;height:62px;left:50px;bottom:4px"><use href="#plumeria"/></svg>
+    <svg viewBox="0 0 100 100" style="width:94px;height:94px;right:-24px;bottom:8px"><use href="#hibisco"/></svg>
+    <svg viewBox="0 0 100 100" style="width:54px;height:54px;right:62px;bottom:40px"><use href="#plumeria"/></svg>
+  </div>
+  <div class="bars" aria-hidden="true"><i><span></span></i><i><span></span></i><i><span></span></i><i><span></span></i><i><span></span></i><i><span></span></i></div>
+  <button class="music off" type="button" aria-label="Música">♪</button>
+
+  <section class="scene s1 on">
+    <div class="pill">¡Ven a celebrar!</div>
+    <div class="big">Cayetana</div>
+    <div class="sub">el mar te trae una invitación 🌊</div>
+    <button class="start" type="button">Abrir invitación</button>
+    <div class="duo">
+      <div class="moana"><img src="img/moana-1.png" alt=""></div>
+      <div class="pola1" role="img" aria-label="Foto de Cayetana"><span class="pin"></span><img src="img/cayetana-2.jpg" alt=""><em>¡Soy Caye!</em></div>
+    </div>
+  </section>
+
+  <section class="scene s2">
+    <div class="sobre">
+      <div class="tarjeta"><b>¡Estás invitado!</b><small>a una aventura en la isla</small></div>
+      <div class="cuerpo"></div>
+      <div class="solapa"></div>
+      <div class="cuerda"></div><div class="cuerda v"></div>
+      <div class="sello"><svg viewBox="0 0 100 90"><use href="#concha2"/></svg></div>
+    </div>
+  </section>
+
+  <section class="scene s3">
+    <div class="letras turq" aria-label="Cayetana">Cayetana</div>
+    <div class="sub">te invita a su fiesta</div>
+    <div class="moana"><img src="img/moana-1.png" alt=""></div>
+  </section>
+
+  <section class="scene s4">
+    <div class="frase">¡Vamos a vivir una aventura increíble y tú eres mi invitado!</div>
+    <div class="cuadro-wrap">
+      <div class="cuadro"><img src="img/moana-poster.jpg" alt="Moana, Maui y Pua"></div>
+      <div class="pola4" role="img" aria-label="Foto de Cayetana"><img src="img/cayetana-1.jpg" alt=""><em>¡Yo voy!</em></div>
+      <svg class="esq" viewBox="0 0 100 100" style="left:-22px;top:-18px" aria-hidden="true"><use href="#hibisco"/></svg>
+      <svg class="esq" viewBox="0 0 100 100" style="right:-20px;top:30%;width:44px;height:44px;animation-delay:2.2s" aria-hidden="true"><use href="#plumeria"/></svg>
+      <svg class="esq" viewBox="0 0 100 100" style="left:-18px;bottom:20%;width:40px;height:40px;animation-delay:2.4s" aria-hidden="true"><use href="#hibisco-am"/></svg>
+      <svg class="esq" viewBox="0 0 100 100" style="right:-24px;bottom:-18px;animation-delay:2.6s" aria-hidden="true"><use href="#hibisco"/></svg>
+    </div>
+  </section>
+
+  <section class="scene s5">
+    <div class="corona">
+      <div class="photo"><img src="img/cayetana-1.jpg" alt="Cayetana"></div>
+      <div class="anillo" aria-hidden="true"></div>
+    </div>
+    <div class="nombre dorado">Cayetana</div>
+  </section>
+
+  <section class="scene s6">
+    <div class="cumple">Cayetana cumple</div>
+    <div class="num dorado">6</div>
+    <div class="anos">¡AÑOS!</div>
+    <div class="moana"><img src="img/moana-3.png" alt=""></div>
+  </section>
+
+  <section class="scene s7">
+    <div class="arriba">
+      <div class="pola"><img src="img/cayetana-2.jpg" alt="Cayetana bailando"><em>¡Soy Caye!</em></div>
+      <div class="moana"><img src="img/moana-1.png" alt=""></div>
+    </div>
+    <div class="final">
+      <div class="nm">Cayetana cumple 6</div>
+      <div class="row"><i>📅</i>Viernes 4 de diciembre</div>
+      <div class="row"><i>🏫</i>En nuestro salón de clases</div>
+      <div class="esp">¡Te esperamos!</div>
+      <div class="count"><div><b data-u="d">00</b><span>días</span></div><div><b data-u="h">00</b><span>horas</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>seg</span></div></div>
+      <button class="btn" type="button">¡Sí voy!</button>
+    </div>
+    <button class="again" type="button">Ver de nuevo</button>
+  </section>
+  <div class="flash"></div>
+</main>
+
+<script>
+var song = document.getElementById('song');
+var musicBtn = document.querySelector('.music');
+function setMusic(on){ musicBtn.classList.toggle('on', on); musicBtn.classList.toggle('off', !on); }
+function playSong(){ var p = song.play(); if (p && p.then) p.then(function(){ setMusic(true); }).catch(function(){ setMusic(false); }); }
+musicBtn.addEventListener('click', function(){ if (song.paused) playSong(); else { song.pause(); setMusic(false); } });
+
+(function(fr){
+  var scenes = fr.querySelectorAll('.scene'), bars = fr.querySelectorAll('.bars span'), sobre = fr.querySelector('.sobre');
+  var dur = {2:7000, 3:4800, 4:6200, 5:5400, 6:4600};
+  var tiposAla = ['morpho','monarca','rosa','morpho','monarca','morpho'];
+  var antenas = '<svg class="ant" viewBox="0 0 30 26"><path d="M15 26 Q12 10 4 3M15 26 Q18 10 26 3" stroke="#1b1208" stroke-width="1.6" fill="none"/><circle cx="4" cy="3" r="2" fill="#1b1208"/><circle cx="26" cy="3" r="2" fill="#1b1208"/></svg>';
+  // Mariposa con alas que aletean en 3D y vuelo ondulante
+  // Mariposa que cruza la pantalla de lado a lado (ambiente en todas las escenas)
+  function mariposaCruza(){
+    var el = mariposa(Math.floor(Math.random() * 6), true);
+    var der = Math.random() < .5, W = fr.clientWidth, H = fr.clientHeight;
+    var x0 = der ? W / 2 + 60 : -W / 2 - 60, y0 = (Math.random() * .7 - .35) * H, pasos = [];
+    for (var p = 0; p <= 6; p++) {
+      var x = x0 + (der ? -1 : 1) * p * (W + 120) / 6, y = y0 + Math.sin(p * 1.3 + Math.random()) * 50 - p * 12;
+      pasos.push({transform:'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'px)) scale(.75) rotate(' + ((der ? -1 : 1) * (6 + Math.random() * 12)) + 'deg)'});
+    }
+    if (el.animate) el.animate(pasos, {duration:7000 + Math.random() * 3000, easing:'linear', fill:'forwards'});
+    setTimeout(function(){ el.remove(); }, 10500);
+  }
+  function mariposa(k, soloCrear){
+    var t = tiposAla[k % tiposAla.length], w = 46 + Math.random() * 30;
+    var el = document.createElement('div');
+    el.className = 'mari';
+    el.style.setProperty('--w', w + 'px');
+    var ala = '<svg viewBox="0 0 50 80"><use href="#ala-' + t + '"/></svg>';
+    el.innerHTML = '<div class="cuerpo3d"><div class="al izq">' + ala + '</div><div class="al der">' + ala + '</div><div class="tor"></div>' + antenas + '</div>';
+    fr.appendChild(el);
+    var vel = 150 + Math.random() * 120;
+    var izq = el.querySelector('.izq'), der = el.querySelector('.der');
+    if (izq.animate) {
+      izq.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(72deg)'}], {duration:vel, iterations:Infinity, direction:'alternate', easing:'ease-in-out'});
+      der.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-72deg)'}], {duration:vel, iterations:Infinity, direction:'alternate', easing:'ease-in-out'});
+    }
+    if (soloCrear) return el;
+    // ruta: sale del sobre y revolotea hacia arriba con curvas
+    var lado = (k % 2 ? 1 : -1), pasos = [], x = 0, y = 0;
+    pasos.push({transform:'translate(-50%,-50%) scale(.2) rotate(0deg)', opacity:0});
+    for (var p = 1; p <= 5; p++) {
+      x += lado * (20 + Math.random() * 45) + (Math.random() * 40 - 20);
+      y -= 55 + Math.random() * 70;
+      if (Math.random() < .35) lado = -lado;
+      pasos.push({transform:'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'px)) scale(' + (p === 1 ? .8 : 1) + ') rotate(' + (lado * (8 + Math.random() * 14)) + 'deg)', opacity:1});
+    }
+    pasos[pasos.length - 1].opacity = 0;
+    if (el.animate) el.animate(pasos, {duration:4200 + Math.random() * 1800, easing:'ease-in-out', fill:'forwards'});
+    setTimeout(function(){ el.remove(); }, 6400);
+  }
+  var timer, t2, t3;
+  var sp = fr.querySelector('.sparkles');
+  for (var i = 0; i < 22; i++) {
+    var e = document.createElement('i'), z = 6 + Math.random() * 10;
+    e.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;width:' + z + 'px;height:' + z + 'px;animation-delay:' + (-Math.random() * 2.4) + 's';
+    sp.appendChild(e);
+  }
+  // pétalos que caen y burbujas que suben, siempre
+  var pe = fr.querySelector('.petals'), colP = ['#ff4f86','#ffc93c','#ff7a59','#ffffff','#ff86ad'];
+  for (var i = 0; i < 16; i++) {
+    var e = document.createElement('i'), z = .8 + Math.random() * .7;
+    e.style.cssText = 'left:' + (Math.random() * 100) + '%;background:' + colP[i % 5] + ';transform:scale(' + z + ');--dx:' + (Math.random() * 120 - 60) + 'px;animation-duration:' + (7 + Math.random() * 6) + 's;animation-delay:' + (-Math.random() * 13) + 's';
+    pe.appendChild(e);
+  }
+  var bu = fr.querySelector('.burbujas');
+  for (var i = 0; i < 12; i++) {
+    var e = document.createElement('i'), z = 8 + Math.random() * 18;
+    e.style.cssText = 'left:' + (Math.random() * 95) + '%;width:' + z + 'px;height:' + z + 'px;--dx:' + (Math.random() * 60 - 30) + 'px;animation-duration:' + (8 + Math.random() * 7) + 's;animation-delay:' + (-Math.random() * 15) + 's';
+    bu.appendChild(e);
+  }
+  // cada cierto tiempo cruza una mariposa (máximo 3 a la vez)
+  setInterval(function(){
+    if (document.hidden || fr.querySelectorAll('.mari').length > 3) return;
+    mariposaCruza();
+  }, 2600);
+  setTimeout(mariposaCruza, 800);
+  // ---- flores que respiran, cada una a su ritmo ----
+  fr.querySelectorAll('.decor svg').forEach(function(s){
+    var u = s.querySelector('use'), h = u && u.getAttribute('href');
+    if (h === '#hibisco' || h === '#hibisco-am' || h === '#plumeria') {
+      s.classList.add('flor');
+      s.style.setProperty('--d', (3 + Math.random() * 3).toFixed(1) + 's');
+      s.style.animationDelay = (-Math.random() * 5).toFixed(1) + 's';
+    }
+  });
+  // ---- conchitas y estrellas de mar con carita: parpadean y miran a los lados ----
+  function ojos(x1, x2, y, rx, ry, rp){
+    var ojo = function(cx){ return '<g><ellipse cx="' + cx + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="#fff" stroke="#5a2a1a" stroke-width="1.5"/><g class="pup"><circle cx="' + cx + '" cy="' + (y + 1.5) + '" r="' + rp + '" fill="#1b1208"/><circle cx="' + (cx - rp * .4) + '" cy="' + (y - rp * .3) + '" r="' + (rp * .38) + '" fill="#fff"/></g></g>'; };
+    return '<g class="ojos" style="transform-box:fill-box;transform-origin:center">' + ojo(x1) + ojo(x2) + '</g>';
+  }
+  var cuerpos = {
+    concha: '<path d="M50 92 L9 46 Q50 -8 91 46Z" fill="url(#gConcha)" stroke="#e08a6a" stroke-width="3" stroke-linejoin="round"/>' +
+      '<g stroke="#f2a687" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M50 88 L50 14M50 88 L31 20M50 88 L69 20M50 88 L17 34M50 88 L83 34"/></g>' +
+      '<rect x="39" y="86" width="22" height="10" rx="4" fill="#e08a6a"/>' + ojos(38, 62, 50, 9, 11, 5.5) +
+      '<ellipse cx="27" cy="66" rx="5.5" ry="3.2" fill="#ff6f94" opacity=".55"/><ellipse cx="73" cy="66" rx="5.5" ry="3.2" fill="#ff6f94" opacity=".55"/>' +
+      '<path d="M43 67 Q50 75 57 67" stroke="#5a2a1a" stroke-width="2.6" fill="#ff8fa8" stroke-linecap="round"/>',
+    estrella: '<path d="M50 5 L62 35 L95 37 L69 58 L79 92 L50 73 L21 92 L31 58 L5 37 L38 35Z" fill="url(#gEstrella)" stroke="#e06a32" stroke-width="4" stroke-linejoin="round"/>' +
+      '<g fill="#fff3d6" opacity=".7"><circle cx="50" cy="20" r="2"/><circle cx="80" cy="40" r="2"/><circle cx="20" cy="40" r="2"/><circle cx="70" cy="80" r="2"/><circle cx="30" cy="80" r="2"/></g>' +
+      ojos(42, 58, 46, 6.5, 8, 3.8) +
+      '<path d="M44 58 Q50 64 56 58" stroke="#7a2a0a" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+  };
+  [{t:'concha', css:'width:58px;height:58px;left:6px;top:300px;rotate:12deg'},
+   {t:'concha', css:'width:50px;height:50px;right:8px;top:350px;rotate:-14deg'},
+   {t:'estrella', css:'width:52px;height:52px;left:40%;bottom:14px;rotate:-10deg'}].forEach(function(b){
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('class', 'bicho');
+    s.style.cssText = b.css + ';--d:' + (3.5 + Math.random() * 2.5).toFixed(1) + 's;animation-delay:' + (-Math.random() * 4).toFixed(1) + 's';
+    s.innerHTML = cuerpos[b.t];
+    fr.querySelector('.decor').appendChild(s);
+    var oj = s.querySelector('.ojos'), pups = s.querySelectorAll('.pup');
+    (function parpadea(){ if (oj.animate) oj.animate([{transform:'scaleY(1)'},{transform:'scaleY(.08)'},{transform:'scaleY(1)'}], {duration:240}); setTimeout(parpadea, 1800 + Math.random() * 3200); })();
+    (function mira(){
+      var dx = (Math.random() * 6 - 3).toFixed(1), dy = (Math.random() * 4 - 2).toFixed(1);
+      pups.forEach(function(p){ if (p.animate) p.animate([{transform:getComputedStyle(p).transform === 'none' ? 'translate(0,0)' : getComputedStyle(p).transform},{transform:'translate(' + dx + 'px,' + dy + 'px)'}], {duration:350, easing:'ease-out', fill:'forwards'}); });
+      setTimeout(mira, 1200 + Math.random() * 2000);
+    })();
+  });
+  // ---- estela de brillitos al tocar/mover y profundidad (parallax) ----
+  var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches, ult = 0;
+  var colR = ['#ffd54a','#ffffff','#ff86ad','#7fe3f0','#ffb23f'];
+  function rastro(x, y, n){
+    for (var k = 0; k < n; k++) {
+      var d = document.createElement('i'); d.className = 'rastro';
+      d.style.background = colR[Math.floor(Math.random() * colR.length)];
+      fr.appendChild(d);
+      var dx = Math.random() * 40 - 20, dy = 20 + Math.random() * 40, z = .6 + Math.random() * .9;
+      d.animate([{transform:'translate(' + (x - 6) + 'px,' + (y - 6) + 'px) scale(' + z + ') rotate(0)', opacity:1},
+                 {transform:'translate(' + (x - 6 + dx) + 'px,' + (y - 6 + dy) + 'px) scale(.1) rotate(200deg)', opacity:0}],
+                {duration:800 + Math.random() * 500, easing:'ease-out', fill:'forwards'});
+      setTimeout(function(e){ return function(){ e.remove(); }; }(d), 1400);
+    }
+  }
+  if (suave && fr.animate) {
+    fr.addEventListener('pointermove', function(ev){
+      var r = fr.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+      fr.style.setProperty('--px', (x / r.width - .5).toFixed(3));
+      fr.style.setProperty('--py', (y / r.height - .5).toFixed(3));
+      var now = Date.now(); if (now - ult < 40) return; ult = now;
+      rastro(x, y, 2);
+    });
+    fr.addEventListener('pointerdown', function(ev){ var r = fr.getBoundingClientRect(); rastro(ev.clientX - r.left, ev.clientY - r.top, 10); });
+    window.addEventListener('deviceorientation', function(e){
+      if (e.gamma == null) return;
+      fr.style.setProperty('--px', Math.max(-.5, Math.min(.5, e.gamma / 60)).toFixed(3));
+      fr.style.setProperty('--py', Math.max(-.5, Math.min(.5, (e.beta - 45) / 60)).toFixed(3));
+    });
+  }
+  // tocar las fotos de Cayetana suelta confeti y pétalos
+  fr.querySelectorAll('.pola1,.pola4').forEach(function(p){
+    p.addEventListener('click', function(){ particulas('confeti', 26); particulas('petalo', 12); });
+  });
+  var le = fr.querySelector('.letras');
+  le.innerHTML = le.textContent.split('').map(function(c, k){ return '<span style="animation-delay:' + (k * .12) + 's">' + c + '</span>'; }).join('');
+  var fra = fr.querySelector('.frase');
+  fra.innerHTML = fra.textContent.split(' ').map(function(w, k){ return '<span style="animation-delay:' + (k * .22) + 's">' + w + '</span>'; }).join(' ');
+  var an = fr.querySelector('.anillo'), tipos = ['hibisco','plumeria','hibisco-am','concha2','plumeria','hibisco','estrellita','plumeria','hibisco-am','concha2','hibisco','plumeria'];
+  tipos.forEach(function(t, k){
+    var ang = k / tipos.length * Math.PI * 2 - Math.PI / 2, r = 122;
+    var vb = (t === 'concha2') ? '0 0 100 90' : '0 0 100 100';
+    an.insertAdjacentHTML('beforeend', '<svg viewBox="' + vb + '" style="left:' + (135 + Math.cos(ang) * r) + 'px;top:' + (135 + Math.sin(ang) * r) + 'px;animation-delay:' + (.5 + k * .1) + 's"><use href="#' + t + '"/></svg>');
+  });
+
+  function particulas(tipo, n){
+    for (var k = 0; k < n; k++) {
+      var el;
+      if (tipo === 'mariposa') {
+        el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        el.setAttribute('viewBox', '0 0 60 50'); el.setAttribute('width', '44'); el.setAttribute('height', '38');
+        el.innerHTML = '<g class="ala" style="transform-origin:30px 26px"><path d="M30 25 Q8 0 4 14 Q2 28 30 27Z M30 27 Q12 46 16 34 Q18 28 30 27Z M30 25 Q52 0 56 14 Q58 28 30 27Z M30 27 Q48 46 44 34 Q42 28 30 27Z" fill="#3aa0ff" stroke="#0b3f8a" stroke-width="1.2"/></g><rect x="28.5" y="16" width="3" height="20" rx="1.5" fill="#0b2a55"/>';
+        var ala = el.querySelector('.ala');
+        if (ala.animate) ala.animate([{transform:'scaleX(1)'},{transform:'scaleX(.3)'}], {duration:220, iterations:Infinity, direction:'alternate'});
+      } else {
+        el = document.createElement('div');
+        var col = ['#ff4f86','#ffc93c','#ff7a59','#ffffff','#2fb3cb','#3aae5c'][k % 6];
+        el.style.cssText = tipo === 'petalo'
+          ? 'width:14px;height:10px;border-radius:70% 0 70% 0;background:' + col
+          : 'width:8px;height:12px;border-radius:2px;background:' + col;
+      }
+      el.classList.add('fx'); fr.appendChild(el);
+      var dx = Math.random() * 340 - 170, dy = tipo === 'confeti' ? Math.random() * 300 - 120 : -(160 + Math.random() * 260);
+      var rot = Math.random() * 720 - 360;
+      if (el.animate) el.animate([
+        {transform:'translate(-50%,-50%) scale(.3)', opacity:1},
+        {transform:'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) rotate(' + rot + 'deg) scale(1)', opacity:1, offset:.75},
+        {transform:'translate(calc(-50% + ' + dx * 1.2 + 'px), calc(-50% + ' + (dy + (tipo === 'mariposa' ? -140 : 160)) + 'px)) rotate(' + rot * 1.4 + 'deg)', opacity:0}
+      ], {duration:2400 + Math.random() * 1400, easing:'cubic-bezier(.2,.8,.4,1)', fill:'forwards'});
+      setTimeout(function(x){ return function(){ x.remove(); }; }(el), 4200);
+    }
+  }
+  function flash(){ var f = fr.querySelector('.flash'); if (f.animate) f.animate([{opacity:.85},{opacity:0}], {duration:500, easing:'ease-out'}); }
+  function go(n){
+    fr.dataset.scene = n;
+    scenes.forEach(function(sc, k){ sc.classList.remove('on'); if (k === n - 1) { void sc.offsetWidth; sc.classList.add('on'); } });
+    bars.forEach(function(b, k){
+      var idx = k + 2;
+      b.style.transition = 'none';
+      b.style.width = idx < n ? '100%' : '0';
+      if (idx === n && dur[n]) { void b.offsetWidth; b.style.transition = 'width ' + dur[n] + 'ms linear'; b.style.width = '100%'; }
+      if (idx === n && !dur[n]) b.style.width = '100%';
+    });
+    if (n > 1) flash();
+    clearTimeout(timer); clearTimeout(t2); clearTimeout(t3);
+    if (n === 2) {
+      sobre.classList.remove('abierto');
+      t2 = setTimeout(function(){ sobre.classList.add('abierto'); }, 1500);
+      t3 = setTimeout(function(){
+        particulas('petalo', 18);
+        for (var k = 0; k < 14; k++) setTimeout(function(k){ return function(){ if (fr.dataset.scene === '2') mariposa(k); }; }(k), k * 160);
+      }, 2100);
+    }
+    if (n === 5) t2 = setTimeout(function(){ particulas('confeti', 40); }, 900);
+    if (n === 7) t2 = setTimeout(function(){ particulas('confeti', 30); }, 400);
+    if (dur[n]) timer = setTimeout(function(){ go(n + 1); }, dur[n]);
+  }
+  fr.querySelector('.start').addEventListener('click', function(){ playSong(); go(2); });
+  fr.querySelector('.again').addEventListener('click', function(){ go(2); });
+  fr.querySelector('.btn').addEventListener('click', function(){ particulas('confeti', 40); this.textContent = '¡Gracias! Nos vemos 🌺'; });
+})(document.querySelector('.frame'));
+
+// Cuenta regresiva hasta el viernes 4 de diciembre de 2026
+var target = new Date(2026, 11, 4, 0, 0, 0).getTime();
+function pad(n){ return String(n).padStart(2, '0'); }
+function tick(){
+  var s = Math.floor(Math.max(0, target - Date.now()) / 1000);
+  var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+  document.querySelectorAll('[data-u]').forEach(function(el){ el.textContent = pad(v[el.dataset.u]); });
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
